@@ -1,0 +1,1 @@
+Here memory restoration will be described
