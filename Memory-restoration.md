@@ -6,7 +6,7 @@ Problems are the same as described by CRIU wiki.
 
 * Because target process (which user want to restore) is created from interpreter process (interpreter morphs into target) we can't just map desired mappings, because they may intersect with interpreter mappings and also we can't just unmap code VMA (program will crash during returning from system call)
     - We decided to use the same solution as CRIU --> restorer blob, which mapped into interpreter address space
-* *Copy on write* (COW) mappings, especially `PRIVATE ANON` mappings must be mmaped before forking not to increase memory usage of application. *Backed by file private mappings* are not that special, because pages are loaded on demand from disk, so we just need to fill changed pages during restore
+* *Copy on write* (COW) mappings, especially `PRIVATE` mappings must be mmaped before forking not to increase memory usage of application.
 
 ## What generator should do and what should't?
 
